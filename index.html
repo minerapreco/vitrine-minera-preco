@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minera Preço — Ofertas Mineradas no Mercado Livre</title>
+  <title>Minera Preço — Ofertas Garimpadas no Mercado Livre</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f4f7f5;
       --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #0f766e;
-      --accent-hover: #115e59;
-      --accent-soft: #ccfbf1;
-      --price: #059669;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-      --radius: 14px;
+      --surface-soft: #eef3f0;
+      --text: #16221b;
+      --muted: #5c6d63;
+      --primary: #0f766e;
+      --primary-hover: #0b5c56;
+      --primary-soft: #e6f4f1;
+      --border: #dce5df;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-sticky: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
     }
 
     * {
@@ -26,87 +28,160 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 0 16px;
     }
 
-    /* Cabeçalho */
-    .topbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
+    /* Cabeçalho superior compacto */
+    .top-banner {
+      padding: 20px 0 12px;
+    }
+
+    .brand-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .brand-tag {
-      display: inline-block;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
       margin-bottom: 6px;
     }
 
-    .brand-title {
-      font-size: 22px;
+    h1 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
       font-weight: 800;
-      color: var(--text);
       letter-spacing: -0.02em;
+      color: var(--text);
     }
 
-    .brand-subtitle {
-      font-size: 13px;
+    .subtitle {
+      font-size: 0.9rem;
       color: var(--muted);
       margin-top: 2px;
     }
 
+    /* Barra fixa estilo "congelar painéis" */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sticky);
+      padding: 12px 0;
+    }
+
     .search-box {
       position: relative;
-      flex: 1 1 260px;
-      max-width: 360px;
+      margin-bottom: 10px;
     }
 
     .search-input {
       width: 100%;
-      padding: 11px 14px;
+      height: 44px;
+      padding: 0 42px 0 16px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
+      background: var(--surface);
       color: var(--text);
-      background: var(--bg);
+      font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .search-input:focus {
-      border-color: var(--accent);
-      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
-    /* Títulos de seção */
-    .section {
-      margin-bottom: 32px;
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-soft);
+      color: var(--muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visivel {
+      display: inline-flex;
+    }
+
+    .categories-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .cat-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-btn.ativo {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Seção Recém-minerados compacta */
+    .recent-section {
+      padding: 18px 0 6px;
     }
 
     .section-header {
@@ -114,25 +189,27 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .section-title {
-      font-size: 17px;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .section-meta {
-      font-size: 12px;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    /* RECÉM MINERADOS: faixa compacta com miniatura pequena */
-    .recent-strip {
+    .recent-track {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(270px, 320px);
       gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
     }
 
     .recent-card {
@@ -141,37 +218,35 @@
       gap: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      padding: 10px;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
     .recent-card:hover {
-      transform: translateY(-1px);
-      border-color: #cbd5e1;
-      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+      border-color: var(--primary);
     }
 
     .recent-thumb {
-      width: 58px;
-      height: 58px;
-      flex-shrink: 0;
-      border-radius: 8px;
+      width: 64px;
+      height: 64px;
+      flex: 0 0 64px;
+      border-radius: 10px;
       background: var(--surface-soft);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border: 1px solid var(--border);
     }
 
     .recent-thumb img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      padding: 4px;
     }
 
     .recent-info {
@@ -180,449 +255,480 @@
     }
 
     .recent-cat {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .recent-title {
-      font-size: 13px;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text);
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
       margin: 2px 0;
     }
 
-    .recent-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
     .recent-price {
-      font-size: 14px;
+      font-size: 0.92rem;
       font-weight: 800;
-      color: var(--price);
+      color: var(--primary);
     }
 
-    .recent-cta {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
+    /* Grade principal de ofertas */
+    .catalog-section {
+      padding: 16px 0 36px;
     }
 
-    /* FILTROS DE CATEGORIA */
-    .categories-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      scrollbar-width: thin;
-    }
-
-    .cat-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .cat-btn:hover {
-      border-color: #cbd5e1;
-      background: var(--surface-soft);
-    }
-
-    .cat-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    /* GRADE PRINCIPAL DE PRODUTOS */
-    .products-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 16px;
     }
 
-    .product-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .product-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
 
-    .product-img-wrap {
-      height: 165px;
-      background: var(--surface-soft);
-      border-radius: 10px;
+    .card-media {
+      background: var(--surface);
+      padding: 16px;
+      height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
-      overflow: hidden;
+      border-bottom: 1px solid var(--surface-soft);
     }
 
-    .product-img-wrap img {
+    .card-media img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
     }
 
-    .product-cat {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 4px;
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
-    .product-title {
-      font-size: 14px;
-      font-weight: 600;
+    .card-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
       color: var(--text);
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 40px;
+      margin-bottom: 12px;
+      flex: 1;
     }
 
-    .product-price {
-      font-size: 18px;
+    .price-box {
+      margin-bottom: 12px;
+    }
+
+    .price-old {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .price-current {
+      display: block;
+      font-size: 1.2rem;
       font-weight: 800;
-      color: var(--price);
-      margin-top: 8px;
+      color: var(--primary);
     }
 
-    .btn-buy {
+    .btn-offer {
       display: block;
       width: 100%;
       text-align: center;
-      background: var(--accent);
-      color: #ffffff;
       text-decoration: none;
-      font-size: 13px;
+      background: var(--primary);
+      color: #ffffff;
       font-weight: 700;
-      padding: 10px 12px;
-      border-radius: 10px;
-      transition: background 0.15s ease;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      transition: background-color 0.18s ease;
     }
 
-    .btn-buy:hover {
-      background: var(--accent-hover);
+    .btn-offer:hover {
+      background: var(--primary-hover);
     }
 
     .empty-state {
-      background: var(--surface);
-      border: 1px dashed #cbd5e1;
-      border-radius: var(--radius);
-      padding: 28px 18px;
       text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
       color: var(--muted);
-      font-size: 14px;
     }
 
-    /* Rodapé */
-    .footer {
-      margin-top: 36px;
-      padding-top: 18px;
+    footer {
       border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 0;
       text-align: center;
-      font-size: 12px;
+      font-size: 0.82rem;
       color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    }
+
+    footer p + p {
+      margin-top: 6px;
     }
 
     @media (max-width: 600px) {
-      .brand-title {
-        font-size: 19px;
-      }
-      .products-grid {
+      .grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        gap: 10px;
       }
-      .product-img-wrap {
-        height: 130px;
+
+      .card-media {
+        height: 150px;
+        padding: 10px;
       }
-      .product-price {
-        font-size: 16px;
+
+      .card-body {
+        padding: 10px;
+      }
+
+      .price-current {
+        font-size: 1.05rem;
+      }
+
+      .btn-offer {
+        font-size: 0.82rem;
+        padding: 9px 10px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
+  <header class="top-banner">
+    <div class="container brand-row">
       <div>
-        <span class="brand-tag">⛏️ Minerado no Mercado Livre 🔥</span>
-        <h1 class="brand-title">Minera Preço</h1>
-        <p class="brand-subtitle">Ofertas garimpadas com curadoria por categoria (até 5 por categoria)</p>
+        <span class="badge">⛏️ Minerado no Mercado Livre 🔥</span>
+        <h1>Minera Preço</h1>
+        <p class="subtitle">Ofertas selecionadas por categoria (até 5 por categoria)</p>
       </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Busca e categorias">
+    <div class="container">
       <div class="search-box">
         <input
-          id="searchInput"
+          id="buscaInput"
           class="search-input"
           type="search"
           placeholder="Buscar produto na vitrine..."
-          aria-label="Buscar produto na vitrine"
+          autocomplete="off"
         />
+        <button id="limparBuscaBtn" class="clear-btn" type="button" title="Limpar busca">✕</button>
       </div>
-    </header>
+      <div id="categoriasBar" class="categories-bar"></div>
+    </div>
+  </nav>
 
-    <!-- Seção 1: Compacta com miniaturas pequenas -->
-    <section class="section" aria-labelledby="recentTitle">
+  <main class="container">
+    <section class="recent-section" aria-label="Recém-minerados">
       <div class="section-header">
-        <h2 id="recentTitle" class="section-title">Recém minerados</h2>
+        <h2 class="section-title">Recém-minerados</h2>
         <span id="recentCount" class="section-meta"></span>
       </div>
-      <div id="recentList" class="recent-strip"></div>
+      <div id="recentTrack" class="recent-track"></div>
     </section>
 
-    <!-- Seção 2: Categorias e grade de produtos -->
-    <section class="section" aria-labelledby="catalogTitle">
+    <section id="catalogoSecao" class="catalog-section" aria-label="Ofertas por categoria">
       <div class="section-header">
-        <h2 id="catalogTitle" class="section-title">Explorar por categoria</h2>
-        <span id="catalogCount" class="section-meta"></span>
+        <h2 id="catalogoTitulo" class="section-title">Explorar por categoria</h2>
+        <span id="catalogoCount" class="section-meta"></span>
       </div>
-
-      <div id="categoriesBar" class="categories-bar" role="tablist" aria-label="Categorias"></div>
-      <div id="productsGrid" class="products-grid"></div>
+      <div id="produtosGrid" class="grid"></div>
     </section>
+  </main>
 
-    <footer class="footer">
-      <strong>Minera Preço</strong>
-      <span>Preços e condições podem sofrer alterações sem aviso prévio. Sujeito a alterações e disponibilidade.</span>
-    </footer>
-  </div>
+  <footer>
+    <div class="container">
+      <p><strong>Sujeito a alterações e disponibilidade.</strong></p>
+      <p>Minera Preço — Curadoria automatizada de ofertas no Mercado Livre.</p>
+    </div>
+  </footer>
 
   <script>
-    const MAX_POR_CATEGORIA = 5;
-    const MAX_RECENTES = 6;
-
-    // Imagem de apoio limpa caso o link do produto falhe no navegador
-    const FALLBACK_IMAGE =
-      "data:image/svg+xml;utf8," +
+    const FALLBACK_IMG =
+      'data:image/svg+xml;charset=UTF-8,' +
       encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
-          <rect width="200" height="200" rx="16" fill="#f1f5f9"/>
-          <path d="M60 125l25-32 20 24 15-18 20 26H60z" fill="#94a3b8"/>
-          <circle cx="80" cy="75" r="10" fill="#94a3b8"/>
-          <text x="100" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#64748b">Minera Preço</text>
+        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+          <rect width="240" height="240" fill="#eef3f0"/>
+          <text x="120" y="115" text-anchor="middle" fill="#5c6d63" font-family="sans-serif" font-size="14" font-weight="600">Imagem indisponível</text>
+          <text x="120" y="138" text-anchor="middle" fill="#5c6d63" font-family="sans-serif" font-size="12">Minera Preço</text>
         </svg>`
       );
 
-    let allProducts = [];
-    let selectedCategory = "Todas";
-    let searchTerm = "";
+    let todosProdutos = [];
+    let categoriaSelecionada = 'Todas';
+    let termoBusca = '';
 
-    function normalizeImageUrl(url) {
-      if (!url || typeof url !== "string") return FALLBACK_IMAGE;
-      const clean = url.trim().replace(/^http:\/\//i, "https://");
-      return clean || FALLBACK_IMAGE;
+    function normalizarTexto(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
     }
 
-    // Prioriza sempre o preço com desconto quando disponível no item
-    function getDiscountedPrice(item) {
-      const candidate =
-        item.precoDesconto ||
-        item.preco_desconto ||
-        item.precoPromocional ||
-        item.preco_promocional ||
-        item.precoFinal ||
-        item.preco_final ||
-        item.preco ||
-        "";
-      return String(candidate).trim();
+    function obterPrecoFinal(item) {
+      return (item.precoDesconto || item.preco || '').trim();
     }
 
-    function handleImageError(imgEl) {
-      if (!imgEl) return;
-      if (!imgEl.dataset.fallbackApplied) {
-        imgEl.dataset.fallbackApplied = "1";
-        imgEl.src = FALLBACK_IMAGE;
+    function obterPrecoAntigo(item) {
+      const atual = obterPrecoFinal(item);
+      const base = (item.preco || '').trim();
+      if (base && atual && base !== atual) {
+        return base;
+      }
+      return '';
+    }
+
+    function aplicarImagemSegura(imgEl, url) {
+      imgEl.src = url && String(url).startsWith('http') ? url : FALLBACK_IMG;
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = FALLBACK_IMG;
+      };
+    }
+
+    function renderizarRecentes() {
+      const track = document.getElementById('recentTrack');
+      const countEl = document.getElementById('recentCount');
+      const recentes = todosProdutos.slice(0, 6);
+
+      countEl.textContent = `${recentes.length} ${recentes.length === 1 ? 'item' : 'itens'}`;
+      track.innerHTML = '';
+
+      for (const item of recentes) {
+        const card = document.createElement('a');
+        card.className = 'recent-card';
+        card.href = item.link || '#';
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer nofollow';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'recent-thumb';
+        const img = document.createElement('img');
+        img.alt = item.titulo || 'Produto';
+        aplicarImagemSegura(img, item.imagem);
+        thumb.appendChild(img);
+
+        const info = document.createElement('div');
+        info.className = 'recent-info';
+
+        const cat = document.createElement('div');
+        cat.className = 'recent-cat';
+        cat.textContent = item.categoria || 'Oferta';
+
+        const title = document.createElement('div');
+        title.className = 'recent-title';
+        title.textContent = item.titulo || 'Produto sem título';
+
+        const price = document.createElement('div');
+        price.className = 'recent-price';
+        price.textContent = obterPrecoFinal(item);
+
+        info.append(cat, title, price);
+        card.append(thumb, info);
+        track.appendChild(card);
       }
     }
 
-    function formatDatePtBr(isoString) {
-      if (!isoString) return "";
-      const date = new Date(isoString);
-      if (Number.isNaN(date.getTime())) return "";
-      return date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
-    }
+    function renderizarCategorias() {
+      const bar = document.getElementById('categoriasBar');
+      const categoriasUnicas = ['Todas'];
+      const vistas = new Set(['todas']);
 
-    function capPerCategory(items, limit = MAX_POR_CATEGORIA) {
-      const counts = {};
-      const result = [];
-      for (const item of items) {
-        const cat = (item.categoria || "Outros").trim();
-        counts[cat] = counts[cat] || 0;
-        if (counts[cat] < limit) {
-          counts[cat] += 1;
-          result.push(item);
+      for (const item of todosProdutos) {
+        const cat = (item.categoria || '').trim();
+        const chave = normalizarTexto(cat);
+        if (cat && !vistas.has(chave)) {
+          vistas.add(chave);
+          categoriasUnicas.push(cat);
         }
       }
-      return result;
-    }
 
-    function renderRecent(items) {
-      const container = document.getElementById("recentList");
-      const countEl = document.getElementById("recentCount");
+      bar.innerHTML = '';
 
-      const sorted = [...items].sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
-      const recent = sorted.slice(0, MAX_RECENTES);
-
-      countEl.textContent = recent.length ? `${recent.length} itens` : "";
-
-      if (!recent.length) {
-        container.innerHTML = `<div class="empty-state">Nenhuma oferta recente no momento.</div>`;
-        return;
-      }
-
-      container.innerHTML = recent.map((item) => {
-        const dateLabel = formatDatePtBr(item.data);
-        const imgSrc = normalizeImageUrl(item.imagem);
-        const priceLabel = getDiscountedPrice(item);
-        return `
-          <a class="recent-card" href="${item.link}" target="_blank" rel="noopener noreferrer">
-            <div class="recent-thumb">
-              <img src="${imgSrc}" alt="${item.titulo}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImageError(this)" />
-            </div>
-            <div class="recent-info">
-              <div class="recent-cat">${item.categoria || "Oferta"}${dateLabel ? ` • ${dateLabel}` : ""}</div>
-              <div class="recent-title">${item.titulo}</div>
-              <div class="recent-bottom">
-                <span class="recent-price">${priceLabel}</span>
-                <span class="recent-cta">Ver oferta →</span>
-              </div>
-            </div>
-          </a>
-        `;
-      }).join("");
-    }
-
-    function renderCategories(items) {
-      const bar = document.getElementById("categoriesBar");
-      const categories = ["Todas", ...new Set(items.map((i) => (i.categoria || "Outros").trim()))];
-
-      bar.innerHTML = categories.map((cat) => {
-        const activeClass = cat === selectedCategory ? "active" : "";
-        return `<button class="cat-btn ${activeClass}" type="button" data-cat="${cat}">${cat}</button>`;
-      }).join("");
-
-      bar.querySelectorAll(".cat-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedCategory = btn.getAttribute("data-cat");
-          renderCategories(items);
-          renderCatalog();
+      for (const cat of categoriasUnicas) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-btn' + (cat === categoriaSelecionada ? ' ativo' : '');
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          categoriaSelecionada = cat;
+          renderizarCategorias();
+          renderizarGrade();
         });
-      });
+        bar.appendChild(btn);
+      }
     }
 
-    function renderCatalog() {
-      const grid = document.getElementById("productsGrid");
-      const countEl = document.getElementById("catalogCount");
+    function renderizarGrade() {
+      const grid = document.getElementById('produtosGrid');
+      const tituloEl = document.getElementById('catalogoTitulo');
+      const countEl = document.getElementById('catalogoCount');
+      const buscaNorm = normalizarTexto(termoBusca);
 
-      const query = searchTerm.trim().toLowerCase();
+      const filtrados = todosProdutos.filter((item) => {
+        const bateCategoria =
+          categoriaSelecionada === 'Todas' ||
+          normalizarTexto(item.categoria) === normalizarTexto(categoriaSelecionada);
 
-      let filtered = allProducts.filter((item) => {
-        const cat = (item.categoria || "Outros").trim();
-        const matchesCat = selectedCategory === "Todas" || cat === selectedCategory;
-        const matchesQuery =
-          !query ||
-          (item.titulo && item.titulo.toLowerCase().includes(query)) ||
-          cat.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
+        const bateBusca =
+          !buscaNorm ||
+          normalizarTexto(item.titulo).includes(buscaNorm) ||
+          normalizarTexto(item.categoria).includes(buscaNorm);
+
+        return bateCategoria && bateBusca;
       });
 
-      filtered = selectedCategory === "Todas" && !query
-        ? capPerCategory(filtered, MAX_POR_CATEGORIA)
-        : filtered.slice(0, MAX_POR_CATEGORIA);
+      tituloEl.textContent =
+        categoriaSelecionada === 'Todas'
+          ? 'Explorar por categoria'
+          : categoriaSelecionada;
 
-      countEl.textContent = `Exibindo ${filtered.length} ${filtered.length === 1 ? "produto" : "produtos"}`;
+      countEl.textContent = `Exibindo ${filtrados.length} ${
+        filtrados.length === 1 ? 'produto' : 'produtos'
+      }`;
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">Nenhum produto encontrado para esse filtro.</div>`;
+      grid.innerHTML = '';
+
+      if (filtrados.length === 0) {
+        const vazio = document.createElement('div');
+        vazio.className = 'empty-state';
+        vazio.style.gridColumn = '1 / -1';
+        vazio.textContent = 'Nenhuma oferta encontrada para esse filtro ou busca.';
+        grid.appendChild(vazio);
         return;
       }
 
-      grid.innerHTML = filtered.map((item) => {
-        const imgSrc = normalizeImageUrl(item.imagem);
-        const priceLabel = getDiscountedPrice(item);
-        return `
-          <article class="product-card">
-            <div>
-              <div class="product-img-wrap">
-                <img src="${imgSrc}" alt="${item.titulo}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImageError(this)" />
-              </div>
-              <div style="margin-top: 10px;">
-                <div class="product-cat">${item.categoria || "Outros"}</div>
-                <h3 class="product-title">${item.titulo}</h3>
-                <div class="product-price">${priceLabel}</div>
-              </div>
-            </div>
-            <a class="btn-buy" href="${item.link}" target="_blank" rel="noopener noreferrer">
-              Ver no Mercado Livre
-            </a>
-          </article>
-        `;
-      }).join("");
-    }
+      for (const item of filtrados) {
+        const card = document.createElement('article');
+        card.className = 'card';
 
-    async function initVitrine() {
-      try {
-        const response = await fetch("./vitrine.json?_=" + Date.now());
-        if (!response.ok) throw new Error("Falha ao carregar vitrine.json");
-        const data = await response.json();
-        allProducts = (Array.isArray(data) ? data : []).map((item) => ({
-          ...item,
-          imagem: normalizeImageUrl(item.imagem),
-        }));
+        const media = document.createElement('div');
+        media.className = 'card-media';
+        const img = document.createElement('img');
+        img.alt = item.titulo || 'Produto';
+        img.loading = 'lazy';
+        aplicarImagemSegura(img, item.imagem);
+        media.appendChild(img);
 
-        renderRecent(allProducts);
-        renderCategories(allProducts);
-        renderCatalog();
-      } catch (err) {
-        document.getElementById("recentList").innerHTML =
-          `<div class="empty-state">Não foi possível carregar as ofertas agora.</div>`;
-        document.getElementById("productsGrid").innerHTML =
-          `<div class="empty-state">Verifique se o arquivo <strong>vitrine.json</strong> está na mesma pasta do site.</div>`;
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        const cat = document.createElement('span');
+        cat.className = 'card-cat';
+        cat.textContent = item.categoria || 'Oferta';
+
+        const title = document.createElement('h3');
+        title.className = 'card-title';
+        title.textContent = item.titulo || 'Produto sem título';
+
+        const priceBox = document.createElement('div');
+        priceBox.className = 'price-box';
+
+        const antigo = obterPrecoAntigo(item);
+        if (antigo) {
+          const oldEl = document.createElement('span');
+          oldEl.className = 'price-old';
+          oldEl.textContent = antigo;
+          priceBox.appendChild(oldEl);
+        }
+
+        const currentEl = document.createElement('span');
+        currentEl.className = 'price-current';
+        currentEl.textContent = obterPrecoFinal(item);
+        priceBox.appendChild(currentEl);
+
+        const linkBtn = document.createElement('a');
+        linkBtn.className = 'btn-offer';
+        linkBtn.href = item.link || '#';
+        linkBtn.target = '_blank';
+        linkBtn.rel = 'noopener noreferrer nofollow';
+        linkBtn.textContent = 'Ver no Mercado Livre';
+
+        body.append(cat, title, priceBox, linkBtn);
+        card.append(media, body);
+        grid.appendChild(card);
       }
     }
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchTerm = e.target.value;
-      renderCatalog();
+    async function carregarVitrine() {
+      try {
+        const resposta = await fetch(`./vitrine.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!resposta.ok) throw new Error('Falha ao carregar vitrine.json');
+        const dados = await resposta.json();
+        todosProdutos = Array.isArray(dados) ? dados : [];
+      } catch {
+        todosProdutos = [];
+      }
+
+      renderizarRecentes();
+      renderizarCategorias();
+      renderizarGrade();
+    }
+
+    const buscaInput = document.getElementById('buscaInput');
+    const limparBuscaBtn = document.getElementById('limparBuscaBtn');
+
+    buscaInput.addEventListener('input', (e) => {
+      termoBusca = e.target.value;
+      limparBuscaBtn.classList.toggle('visivel', Boolean(termoBusca.trim()));
+      renderizarGrade();
     });
 
-    initVitrine();
+    limparBuscaBtn.addEventListener('click', () => {
+      buscaInput.value = '';
+      termoBusca = '';
+      limparBuscaBtn.classList.remove('visivel');
+      renderizarGrade();
+      buscaInput.focus();
+    });
+
+    carregarVitrine();
   </script>
 </body>
 </html>
