@@ -427,13 +427,48 @@
     const MAX_POR_CATEGORIA = 5;
     const MAX_RECENTES = 6;
 
+    // Imagem de apoio limpa caso o link do produto falhe no navegador
+    const FALLBACK_IMAGE =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+          <rect width="200" height="200" rx="16" fill="#f1f5f9"/>
+          <path d="M60 125l25-32 20 24 15-18 20 26H60z" fill="#94a3b8"/>
+          <circle cx="80" cy="75" r="10" fill="#94a3b8"/>
+          <text x="100" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#64748b">Minera Preço</text>
+        </svg>`
+      );
+
     let allProducts = [];
     let selectedCategory = "Todas";
     let searchTerm = "";
 
     function normalizeImageUrl(url) {
-      if (!url || typeof url !== "string") return "";
-      return url.trim().replace(/^http:\/\//i, "https://");
+      if (!url || typeof url !== "string") return FALLBACK_IMAGE;
+      const clean = url.trim().replace(/^http:\/\//i, "https://");
+      return clean || FALLBACK_IMAGE;
+    }
+
+    // Prioriza sempre o preço com desconto quando disponível no item
+    function getDiscountedPrice(item) {
+      const candidate =
+        item.precoDesconto ||
+        item.preco_desconto ||
+        item.precoPromocional ||
+        item.preco_promocional ||
+        item.precoFinal ||
+        item.preco_final ||
+        item.preco ||
+        "";
+      return String(candidate).trim();
+    }
+
+    function handleImageError(imgEl) {
+      if (!imgEl) return;
+      if (!imgEl.dataset.fallbackApplied) {
+        imgEl.dataset.fallbackApplied = "1";
+        imgEl.src = FALLBACK_IMAGE;
+      }
     }
 
     function formatDatePtBr(isoString) {
@@ -474,16 +509,17 @@
       container.innerHTML = recent.map((item) => {
         const dateLabel = formatDatePtBr(item.data);
         const imgSrc = normalizeImageUrl(item.imagem);
+        const priceLabel = getDiscountedPrice(item);
         return `
           <a class="recent-card" href="${item.link}" target="_blank" rel="noopener noreferrer">
             <div class="recent-thumb">
-              <img src="${imgSrc}" alt="${item.titulo}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+              <img src="${imgSrc}" alt="${item.titulo}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImageError(this)" />
             </div>
             <div class="recent-info">
               <div class="recent-cat">${item.categoria || "Oferta"}${dateLabel ? ` • ${dateLabel}` : ""}</div>
               <div class="recent-title">${item.titulo}</div>
               <div class="recent-bottom">
-                <span class="recent-price">${item.preco}</span>
+                <span class="recent-price">${priceLabel}</span>
                 <span class="recent-cta">Ver oferta →</span>
               </div>
             </div>
@@ -539,16 +575,17 @@
 
       grid.innerHTML = filtered.map((item) => {
         const imgSrc = normalizeImageUrl(item.imagem);
+        const priceLabel = getDiscountedPrice(item);
         return `
           <article class="product-card">
             <div>
               <div class="product-img-wrap">
-                <img src="${imgSrc}" alt="${item.titulo}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+                <img src="${imgSrc}" alt="${item.titulo}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImageError(this)" />
               </div>
               <div style="margin-top: 10px;">
                 <div class="product-cat">${item.categoria || "Outros"}</div>
                 <h3 class="product-title">${item.titulo}</h3>
-                <div class="product-price">${item.preco}</div>
+                <div class="product-price">${priceLabel}</div>
               </div>
             </div>
             <a class="btn-buy" href="${item.link}" target="_blank" rel="noopener noreferrer">
