@@ -481,9 +481,9 @@
       <div id="logoBox" class="brand-logo-wrap">
         <img
           id="logoImg"
-          src="./Logo_Minera_Preco.png"
+          src="./Logo_Minera_Preco.PNG"
           alt="Logo Minera Preço"
-          data-tentativas="Logo_Minera_Preco.jpg,Logo_Minera_Preco.webp"
+          data-tentativas="Logo_Minera_Preco.png,Logo_Minera_Preco.jpg,Logo_Minera_Preco.webp"
           onerror="tentarProximoLogo(this);"
         />
       </div>
@@ -684,111 +684,4 @@
         return bateCategoria && bateBusca;
       });
 
-      tituloEl.textContent =
-        categoriaSelecionada === 'Todas'
-          ? 'Explorar por categoria'
-          : categoriaSelecionada;
-
-      countEl.textContent = `Exibindo ${filtrados.length} ${
-        filtrados.length === 1 ? 'produto' : 'produtos'
-      }`;
-
-      grid.innerHTML = '';
-
-      if (filtrados.length === 0) {
-        const vazio = document.createElement('div');
-        vazio.className = 'empty-state';
-        vazio.style.gridColumn = '1 / -1';
-        vazio.textContent = 'Nenhuma oferta encontrada para esse filtro ou busca.';
-        grid.appendChild(vazio);
-        return;
-      }
-
-      for (const item of filtrados) {
-        const card = document.createElement('article');
-        card.className = 'card';
-
-        const media = document.createElement('div');
-        media.className = 'card-media';
-        const img = document.createElement('img');
-        img.alt = item.titulo || 'Produto';
-        img.loading = 'lazy';
-        aplicarImagemSegura(img, item.imagem);
-        media.appendChild(img);
-
-        const body = document.createElement('div');
-        body.className = 'card-body';
-
-        const cat = document.createElement('span');
-        cat.className = 'card-cat';
-        cat.textContent = item.categoria || 'Oferta';
-
-        const title = document.createElement('h3');
-        title.className = 'card-title';
-        title.textContent = item.titulo || 'Produto sem título';
-
-        const priceBox = document.createElement('div');
-        priceBox.className = 'price-box';
-
-        const antigo = obterPrecoAntigo(item);
-        if (antigo) {
-          const oldEl = document.createElement('span');
-          oldEl.className = 'price-old';
-          oldEl.textContent = antigo;
-          priceBox.appendChild(oldEl);
-        }
-
-        const currentEl = document.createElement('span');
-        currentEl.className = 'price-current';
-        currentEl.textContent = obterPrecoFinal(item);
-        priceBox.appendChild(currentEl);
-
-        const linkBtn = document.createElement('a');
-        linkBtn.className = 'btn-offer';
-        linkBtn.href = item.link || '#';
-        linkBtn.target = '_blank';
-        linkBtn.rel = 'noopener noreferrer nofollow';
-        linkBtn.textContent = 'Ver no Mercado Livre';
-
-        body.append(cat, title, priceBox, linkBtn);
-        card.append(media, body);
-        grid.appendChild(card);
-      }
-    }
-
-    async function carregarVitrine() {
-      try {
-        const resposta = await fetch(`./vitrine.json?v=${Date.now()}`, { cache: 'no-store' });
-        if (!resposta.ok) throw new Error('Falha ao carregar vitrine.json');
-        const dados = await resposta.json();
-        todosProdutos = Array.isArray(dados) ? dados : [];
-      } catch {
-        todosProdutos = [];
-      }
-
-      renderizarRecentes();
-      renderizarCategorias();
-      renderizarGrade();
-    }
-
-    const buscaInput = document.getElementById('buscaInput');
-    const limparBuscaBtn = document.getElementById('limparBuscaBtn');
-
-    buscaInput.addEventListener('input', (e) => {
-      termoBusca = e.target.value;
-      limparBuscaBtn.classList.toggle('visivel', Boolean(termoBusca.trim()));
-      renderizarGrade();
-    });
-
-    limparBuscaBtn.addEventListener('click', () => {
-      buscaInput.value = '';
-      termoBusca = '';
-      limparBuscaBtn.classList.remove('visivel');
-      renderizarGrade();
-      buscaInput.focus();
-    });
-
-    carregarVitrine();
-  </script>
-</body>
-</html>
+      titulo
