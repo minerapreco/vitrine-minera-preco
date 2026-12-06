@@ -53,10 +53,37 @@
 
     .brand-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-logo-wrap {
+      margin-left: auto;
+      flex: 0 0 auto;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .badge {
@@ -411,6 +438,13 @@
     }
 
     @media (max-width: 600px) {
+      .brand-logo-wrap {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        padding: 5px;
+      }
+
       .grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
@@ -439,10 +473,19 @@
 <body>
   <header class="top-banner">
     <div class="container brand-row">
-      <div>
+      <div class="brand-text">
         <span class="badge">⛏️ Minerado no Mercado Livre 🔥</span>
         <h1>Minera Preço</h1>
         <p class="subtitle">Ofertas selecionadas por categoria (até 5 por categoria)</p>
+      </div>
+      <div id="logoBox" class="brand-logo-wrap">
+        <img
+          id="logoImg"
+          src="./Logo_Minera_Preco.png"
+          alt="Logo Minera Preço"
+          data-tentativas="Logo_Minera_Preco.jpg,Logo_Minera_Preco.webp"
+          onerror="tentarProximoLogo(this);"
+        />
       </div>
     </div>
   </header>
@@ -489,6 +532,23 @@
   </footer>
 
   <script>
+    function tentarProximoLogo(imgEl) {
+      const pendentes = (imgEl.dataset.tentativas || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      if (pendentes.length > 0) {
+        const proximo = pendentes.shift();
+        imgEl.dataset.tentativas = pendentes.join(',');
+        imgEl.src = `./${proximo}`;
+        return;
+      }
+
+      const box = document.getElementById('logoBox');
+      if (box) box.style.display = 'none';
+    }
+
     const FALLBACK_IMG =
       'data:image/svg+xml;charset=UTF-8,' +
       encodeURIComponent(
