@@ -431,6 +431,11 @@
     let selectedCategory = "Todas";
     let searchTerm = "";
 
+    function normalizeImageUrl(url) {
+      if (!url || typeof url !== "string") return "";
+      return url.trim().replace(/^http:\/\//i, "https://");
+    }
+
     function formatDatePtBr(isoString) {
       if (!isoString) return "";
       const date = new Date(isoString);
@@ -456,7 +461,6 @@
       const container = document.getElementById("recentList");
       const countEl = document.getElementById("recentCount");
 
-      // Ordena pela data mais recente primeiro
       const sorted = [...items].sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
       const recent = sorted.slice(0, MAX_RECENTES);
 
@@ -469,10 +473,11 @@
 
       container.innerHTML = recent.map((item) => {
         const dateLabel = formatDatePtBr(item.data);
+        const imgSrc = normalizeImageUrl(item.imagem);
         return `
           <a class="recent-card" href="${item.link}" target="_blank" rel="noopener noreferrer">
             <div class="recent-thumb">
-              <img src="${item.imagem}" alt="${item.titulo}" loading="lazy" />
+              <img src="${imgSrc}" alt="${item.titulo}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
             </div>
             <div class="recent-info">
               <div class="recent-cat">${item.categoria || "Oferta"}${dateLabel ? ` • ${dateLabel}` : ""}</div>
@@ -521,7 +526,6 @@
         return matchesCat && matchesQuery;
       });
 
-      // Respeita até 5 produtos por categoria na visualização
       filtered = selectedCategory === "Todas" && !query
         ? capPerCategory(filtered, MAX_POR_CATEGORIA)
         : filtered.slice(0, MAX_POR_CATEGORIA);
@@ -533,23 +537,26 @@
         return;
       }
 
-      grid.innerHTML = filtered.map((item) => `
-        <article class="product-card">
-          <div>
-            <div class="product-img-wrap">
-              <img src="${item.imagem}" alt="${item.titulo}" loading="lazy" />
+      grid.innerHTML = filtered.map((item) => {
+        const imgSrc = normalizeImageUrl(item.imagem);
+        return `
+          <article class="product-card">
+            <div>
+              <div class="product-img-wrap">
+                <img src="${imgSrc}" alt="${item.titulo}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+              </div>
+              <div style="margin-top: 10px;">
+                <div class="product-cat">${item.categoria || "Outros"}</div>
+                <h3 class="product-title">${item.titulo}</h3>
+                <div class="product-price">${item.preco}</div>
+              </div>
             </div>
-            <div style="margin-top: 10px;">
-              <div class="product-cat">${item.categoria || "Outros"}</div>
-              <h3 class="product-title">${item.titulo}</h3>
-              <div class="product-price">${item.preco}</div>
-            </div>
-          </div>
-          <a class="btn-buy" href="${item.link}" target="_blank" rel="noopener noreferrer">
-            Ver no Mercado Livre
-          </a>
-        </article>
-      `).join("");
+            <a class="btn-buy" href="${item.link}" target="_blank" rel="noopener noreferrer">
+              Ver no Mercado Livre
+            </a>
+          </article>
+        `;
+      }).join("");
     }
 
     async function initVitrine() {
@@ -557,7 +564,10 @@
         const response = await fetch("./vitrine.json?_=" + Date.now());
         if (!response.ok) throw new Error("Falha ao carregar vitrine.json");
         const data = await response.json();
-        allProducts = Array.isArray(data) ? data : [];
+        allProducts = (Array.isArray(data) ? data : []).map((item) => ({
+          ...item,
+          imagem: normalizeImageUrl(item.imagem),
+        }));
 
         renderRecent(allProducts);
         renderCategories(allProducts);
