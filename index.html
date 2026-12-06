@@ -51,41 +51,6 @@
       padding: 20px 0 12px;
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand-text {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .brand-logo-wrap {
-      margin-left: auto;
-      flex: 0 0 auto;
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .brand-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
     .badge {
       display: inline-flex;
       align-items: center;
@@ -438,13 +403,6 @@
     }
 
     @media (max-width: 600px) {
-      .brand-logo-wrap {
-        width: 46px;
-        height: 46px;
-        border-radius: 12px;
-        padding: 5px;
-      }
-
       .grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
@@ -472,21 +430,10 @@
 </head>
 <body>
   <header class="top-banner">
-    <div class="container brand-row">
-      <div class="brand-text">
-        <span class="badge">⛏️ Minerado no Mercado Livre 🔥</span>
-        <h1>Minera Preço</h1>
-        <p class="subtitle">Ofertas selecionadas por categoria (até 5 por categoria)</p>
-      </div>
-      <div id="logoBox" class="brand-logo-wrap">
-        <img
-          id="logoImg"
-          src="./Logo_Minera_Preco.PNG"
-          alt="Logo Minera Preço"
-          data-tentativas="Logo_Minera_Preco.png,Logo_Minera_Preco.jpg,Logo_Minera_Preco.webp"
-          onerror="tentarProximoLogo(this);"
-        />
-      </div>
+    <div class="container">
+      <span class="badge">⛏️ Minerado no Mercado Livre 🔥</span>
+      <h1>Minera Preço</h1>
+      <p class="subtitle">Ofertas selecionadas por categoria (até 5 por categoria)</p>
     </div>
   </header>
 
@@ -532,23 +479,6 @@
   </footer>
 
   <script>
-    function tentarProximoLogo(imgEl) {
-      const pendentes = (imgEl.dataset.tentativas || '')
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean);
-
-      if (pendentes.length > 0) {
-        const proximo = pendentes.shift();
-        imgEl.dataset.tentativas = pendentes.join(',');
-        imgEl.src = `./${proximo}`;
-        return;
-      }
-
-      const box = document.getElementById('logoBox');
-      if (box) box.style.display = 'none';
-    }
-
     const FALLBACK_IMG =
       'data:image/svg+xml;charset=UTF-8,' +
       encodeURIComponent(
@@ -684,4 +614,129 @@
         return bateCategoria && bateBusca;
       });
 
-      titulo
+      tituloEl.textContent =
+        categoriaSelecionada === 'Todas'
+          ? 'Explorar por categoria'
+          : categoriaSelecionada;
+
+      countEl.textContent = `Exibindo ${filtrados.length} ${
+        filtrados.length === 1 ? 'produto' : 'produtos'
+      }`;
+
+      grid.innerHTML = '';
+
+      if (filtrados.length === 0) {
+        const vazio = document.createElement('div');
+        vazio.className = 'empty-state';
+        vazio.style.gridColumn = '1 / -1';
+        vazio.textContent =
+          todosProdutos.length === 0
+            ? 'Nenhum produto carregado na vitrine no momento.'
+            : 'Nenhuma oferta encontrada para esse filtro ou busca.';
+        grid.appendChild(vazio);
+        return;
+      }
+
+      for (const item of filtrados) {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const media = document.createElement('div');
+        media.className = 'card-media';
+        const img = document.createElement('img');
+        img.alt = item.titulo || 'Produto';
+        img.loading = 'lazy';
+        aplicarImagemSegura(img, item.imagem);
+        media.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        const cat = document.createElement('span');
+        cat.className = 'card-cat';
+        cat.textContent = item.categoria || 'Oferta';
+
+        const title = document.createElement('h3');
+        title.className = 'card-title';
+        title.textContent = item.titulo || 'Produto sem título';
+
+        const priceBox = document.createElement('div');
+        priceBox.className = 'price-box';
+
+        const antigo = obterPrecoAntigo(item);
+        if (antigo) {
+          const oldEl = document.createElement('span');
+          oldEl.className = 'price-old';
+          oldEl.textContent = antigo;
+          priceBox.appendChild(oldEl);
+        }
+
+        const currentEl = document.createElement('span');
+        currentEl.className = 'price-current';
+        currentEl.textContent = obterPrecoFinal(item);
+        priceBox.appendChild(currentEl);
+
+        const linkBtn = document.createElement('a');
+        linkBtn.className = 'btn-offer';
+        linkBtn.href = item.link || '#';
+        linkBtn.target = '_blank';
+        linkBtn.rel = 'noopener noreferrer nofollow';
+        linkBtn.textContent = 'Ver no Mercado Livre';
+
+        body.append(cat, title, priceBox, linkBtn);
+        card.append(media, body);
+        grid.appendChild(card);
+      }
+    }
+
+    async function carregarVitrine() {
+      const caminhos = [
+        `./vitrine.json?v=${Date.now()}`,
+        `./public/vitrine.json?v=${Date.now()}`,
+        `./data/vitrine.json?v=${Date.now()}`
+      ];
+
+      for (const caminho of caminhos) {
+        try {
+          const resposta = await fetch(caminho, { cache: 'no-store' });
+          if (!resposta.ok) continue;
+          const dados = await resposta.json();
+          if (Array.isArray(dados)) {
+            todosProdutos = dados;
+            break;
+          }
+          if (dados && Array.isArray(dados.produtos)) {
+            todosProdutos = dados.produtos;
+            break;
+          }
+        } catch {
+          // tenta o próximo caminho
+        }
+      }
+
+      renderizarRecentes();
+      renderizarCategorias();
+      renderizarGrade();
+    }
+
+    const buscaInput = document.getElementById('buscaInput');
+    const limparBuscaBtn = document.getElementById('limparBuscaBtn');
+
+    buscaInput.addEventListener('input', (e) => {
+      termoBusca = e.target.value;
+      limparBuscaBtn.classList.toggle('visivel', Boolean(termoBusca.trim()));
+      renderizarGrade();
+    });
+
+    limparBuscaBtn.addEventListener('click', () => {
+      buscaInput.value = '';
+      termoBusca = '';
+      limparBuscaBtn.classList.remove('visivel');
+      renderizarGrade();
+      buscaInput.focus();
+    });
+
+    carregarVitrine();
+  </script>
+</body>
+</html>
