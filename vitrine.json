@@ -1,5 +1,18 @@
 [
   {
+    "id": 1797376467271,
+    "titulo": "Processador de Áudio Digital Automotivo Stetsom STX2448 com Crossover e Equalizador",
+    "preco": "R$ 369",
+    "precoDesconto": "R$ 251,22",
+    "nota": 4.9,
+    "vendas": 100000,
+    "categoria": "Eletrônicos e Áudio",
+    "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_706699-MLA99442468740_112025-AB.webp",
+    "link": "https://www.mercadolivre.com.br/processador-de-audio-digital-automotivo-stetsom-stx2448-com-crossover-e-equalizador/p/MLB22655991?matt_word=souzaelci38&matt_tool=39471243",
+    "linkBase": "https://www.mercadolivre.com.br/processador-de-audio-digital-automotivo-stetsom-stx2448-com-crossover-e-equalizador/p/MLB22655991",
+    "data": "2026-12-15T23:14:27.271Z"
+  },
+  {
     "id": 1797376325656,
     "titulo": "WD-40 Spray Desengripante Multiuso Anticorrosivo 300ml",
     "preco": "R$ 58,61",
@@ -798,16 +811,5 @@
     "link": "https://www.mercadolivre.com.br/creatina-growth-supplements-monohidratada-em-po-sem-sabor-x-250g/p/MLB19603205?matt_word=souzaelci38&matt_tool=39471243",
     "linkBase": "https://www.mercadolivre.com.br/creatina-growth-supplements-monohidratada-em-po-sem-sabor-x-250g/p/MLB19603205",
     "data": "2026-12-09T22:50:39.959Z"
-  },
-  {
-    "id": 1796856528778,
-    "titulo": "Roku Streaming Stick Para Tv Hd/fhd Controle Por Voz",
-    "preco": "R$ 189,91",
-    "precoDesconto": "R$ 189,91",
-    "categoria": "Eletrônicos e Áudio",
-    "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_947612-MLA99369632726_112025-AB.webp",
-    "link": "https://www.mercadolivre.com.br/roku-streaming-stick-para-tv-hdfhd-controle-por-voz/p/MLB54014512?matt_word=souzaelci38&matt_tool=39471243",
-    "linkBase": "https://www.mercadolivre.com.br/roku-streaming-stick-para-tv-hdfhd-controle-por-voz/p/MLB54014512",
-    "data": "2026-12-09T22:48:48.778Z"
   }
 ]
