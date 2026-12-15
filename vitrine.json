@@ -1,5 +1,18 @@
 [
   {
+    "id": 1797376221116,
+    "titulo": "Protein Crisp Bar Ovomaltine 12 und Integralmédica",
+    "preco": "R$ 154,80",
+    "precoDesconto": "R$ 84,18",
+    "nota": 4.9,
+    "vendas": 250000,
+    "categoria": "Esportes e Fitness",
+    "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_729089-MLA99448469320_112025-AB.webp",
+    "link": "https://www.mercadolivre.com.br/protein-crisp-bar-ovomaltine-12-und-integralmedica/p/MLB48937886?matt_word=souzaelci38&matt_tool=39471243",
+    "linkBase": "https://www.mercadolivre.com.br/protein-crisp-bar-ovomaltine-12-und-integralmedica/p/MLB48937886",
+    "data": "2026-12-15T23:10:21.116Z"
+  },
+  {
     "id": 1797376124517,
     "titulo": "Cetaphil Loção Hidratante Corporal e Facial para Pele Sensível, Normal a Seca 473ml - Hidratação 48h",
     "preco": "R$ 134,90",
@@ -794,16 +807,5 @@
     "link": "https://www.mercadolivre.com.br/som-automotivo-radio-pioneer-bluetooth-usb-lancamento-mp3/up/MLBU3425141084?matt_word=souzaelci38&matt_tool=39471243",
     "linkBase": "https://www.mercadolivre.com.br/som-automotivo-radio-pioneer-bluetooth-usb-lancamento-mp3/up/MLBU3425141084",
     "data": "2026-12-09T22:47:18.070Z"
-  },
-  {
-    "id": 1796589284510,
-    "titulo": "Tênis Kappa Pulse Rx Unissex Corrida Conforto",
-    "preco": "R$ 119,99",
-    "precoDesconto": "R$ 119,99",
-    "categoria": "Esportes e Fitness",
-    "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_698189-MLB117166353073_092026-AB-tnis-kappa-pulse-rx-unissex-corrida-conforto.webp",
-    "link": "https://produto.mercadolivre.com.br/MLB-5532075156-tnis-kappa-pulse-rx-unissex-corrida-conforto-_JM?searchVariation=200557607841&matt_word=souzaelci38&matt_tool=39471243",
-    "linkBase": "https://produto.mercadolivre.com.br/MLB-5532075156-tnis-kappa-pulse-rx-unissex-corrida-conforto-_JM?searchVariation=200557607841",
-    "data": "2026-12-06T20:34:44.510Z"
   }
 ]
