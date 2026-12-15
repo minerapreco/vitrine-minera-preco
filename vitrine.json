@@ -1,5 +1,18 @@
 [
   {
+    "id": 1797377694414,
+    "titulo": "Smartphone Samsung Galaxy A17 8GB 256GB 50MP 6.7\"",
+    "preco": "R$ 2.099",
+    "precoDesconto": "R$ 1.264",
+    "nota": 4.9,
+    "vendas": 100000,
+    "categoria": "Celulares e Acessórios",
+    "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_781103-MLA99983064831_112025-AB.webp",
+    "link": "https://www.mercadolivre.com.br/smartphone-samsung-galaxy-a17-8gb-256gb-50mp-67/p/MLB55254425?matt_word=souzaelci38&matt_tool=39471243",
+    "linkBase": "https://www.mercadolivre.com.br/smartphone-samsung-galaxy-a17-8gb-256gb-50mp-67/p/MLB55254425",
+    "data": "2026-12-15T23:34:54.414Z"
+  },
+  {
     "id": 1797377615154,
     "titulo": "Máquina De Costura Singer Facilita Pro 4423 23 Pontos Cinza",
     "preco": "R$ 2.833",
@@ -871,16 +884,5 @@
     "link": "https://www.mercadolivre.com.br/samsung-galaxy-tab-s10-lite-109-128-gb-6-gb-ram-wi-fi-com-s-pen-cinza/p/MLB55467027?matt_word=souzaelci38&matt_tool=39471243",
     "linkBase": "https://www.mercadolivre.com.br/samsung-galaxy-tab-s10-lite-109-128-gb-6-gb-ram-wi-fi-com-s-pen-cinza/p/MLB55467027",
     "data": "2026-12-09T23:00:34.647Z"
-  },
-  {
-    "id": 1796857166066,
-    "titulo": "Celular Samsung Galaxy A17 5G Com IA, 128gb, 4gb Ram, Câm De 50mp, Tela De 6.7\", Nfc, Ip54 - Preto",
-    "preco": "R$ 1.011",
-    "precoDesconto": "R$ 1.011",
-    "categoria": "Celulares e Acessórios",
-    "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_864503-MLA118251143201_092026-AB.webp",
-    "link": "https://www.mercadolivre.com.br/celular-samsung-galaxy-a17-5g-com-ia-128gb-4gb-ram-cam-de-50mp-tela-de-67-nfc-ip54-preto/p/MLB63335606?matt_word=souzaelci38&matt_tool=39471243",
-    "linkBase": "https://www.mercadolivre.com.br/celular-samsung-galaxy-a17-5g-com-ia-128gb-4gb-ram-cam-de-50mp-tela-de-67-nfc-ip54-preto/p/MLB63335606",
-    "data": "2026-12-09T22:59:26.066Z"
   }
 ]
