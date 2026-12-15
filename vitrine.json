@@ -1,5 +1,18 @@
 [
   {
+    "id": 1797376325656,
+    "titulo": "WD-40 Spray Desengripante Multiuso Anticorrosivo 300ml",
+    "preco": "R$ 58,61",
+    "precoDesconto": "R$ 31,64",
+    "nota": 4.9,
+    "vendas": 100000,
+    "categoria": "Acessórios para Veículos",
+    "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_778043-MLA121235132785_112026-AB.webp",
+    "link": "https://www.mercadolivre.com.br/wd-40-spray-desengripante-multiuso-anticorrosivo-300ml/p/MLB34693612?matt_word=souzaelci38&matt_tool=39471243",
+    "linkBase": "https://www.mercadolivre.com.br/wd-40-spray-desengripante-multiuso-anticorrosivo-300ml/p/MLB34693612",
+    "data": "2026-12-15T23:12:05.656Z"
+  },
+  {
     "id": 1797376221116,
     "titulo": "Protein Crisp Bar Ovomaltine 12 und Integralmédica",
     "preco": "R$ 154,80",
@@ -796,16 +809,5 @@
     "link": "https://www.mercadolivre.com.br/roku-streaming-stick-para-tv-hdfhd-controle-por-voz/p/MLB54014512?matt_word=souzaelci38&matt_tool=39471243",
     "linkBase": "https://www.mercadolivre.com.br/roku-streaming-stick-para-tv-hdfhd-controle-por-voz/p/MLB54014512",
     "data": "2026-12-09T22:48:48.778Z"
-  },
-  {
-    "id": 1796856438070,
-    "titulo": "Som Automotivo Radio Pioneer Bluetooth Usb Lançamento Mp3",
-    "preco": "R$ 351,48",
-    "precoDesconto": "R$ 351,48",
-    "categoria": "Acessórios para Veículos",
-    "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_969746-MLB111907140959_052026-AB--som-automotivo-radio-pioneer-bluetooth-usb-lancamento-mp3.webp",
-    "link": "https://www.mercadolivre.com.br/som-automotivo-radio-pioneer-bluetooth-usb-lancamento-mp3/up/MLBU3425141084?matt_word=souzaelci38&matt_tool=39471243",
-    "linkBase": "https://www.mercadolivre.com.br/som-automotivo-radio-pioneer-bluetooth-usb-lancamento-mp3/up/MLBU3425141084",
-    "data": "2026-12-09T22:47:18.070Z"
   }
 ]
