@@ -1,5 +1,18 @@
 [
   {
+    "id": 1797378113950,
+    "titulo": "Notebook Acer Aspire Go 15 I5 8gb 256gb 15,6 Ag15-71p-54j6 Cinza",
+    "preco": "R$ 5.299",
+    "precoDesconto": "R$ 2.903",
+    "nota": 5,
+    "vendas": 500,
+    "categoria": "Informática",
+    "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_730219-MLB109376576427_032026-AB--notebook-acer-aspire-go-15-i5-8gb-256gb-156-ag15-71p-54j6.webp",
+    "link": "https://www.mercadolivre.com.br/notebook-acer-aspire-go-15-i5-8gb-256gb-156-ag15-71p-54j6/up/MLBU3866713402?matt_word=souzaelci38&matt_tool=39471243",
+    "linkBase": "https://www.mercadolivre.com.br/notebook-acer-aspire-go-15-i5-8gb-256gb-156-ag15-71p-54j6/up/MLBU3866713402",
+    "data": "2026-12-15T23:41:53.950Z"
+  },
+  {
     "id": 1797377694414,
     "titulo": "Smartphone Samsung Galaxy A17 8GB 256GB 50MP 6.7\"",
     "preco": "R$ 2.099",
@@ -873,16 +886,5 @@
     "link": "https://www.mercadolivre.com.br/parafusadeira-e-furadeira-de-impacto-38-wap-k21-id02-2000-mah/p/MLB28765604?matt_word=souzaelci38&matt_tool=39471243",
     "linkBase": "https://www.mercadolivre.com.br/parafusadeira-e-furadeira-de-impacto-38-wap-k21-id02-2000-mah/p/MLB28765604",
     "data": "2026-12-09T23:02:18.320Z"
-  },
-  {
-    "id": 1796857234647,
-    "titulo": "Samsung Galaxy Tab S10 Lite 10.9\" 128 GB 6 GB RAM Wi-Fi com S Pen Cinza",
-    "preco": "R$ 2.270",
-    "precoDesconto": "R$ 2.270",
-    "categoria": "Informática",
-    "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_840023-MLA115978083965_082026-AB.webp",
-    "link": "https://www.mercadolivre.com.br/samsung-galaxy-tab-s10-lite-109-128-gb-6-gb-ram-wi-fi-com-s-pen-cinza/p/MLB55467027?matt_word=souzaelci38&matt_tool=39471243",
-    "linkBase": "https://www.mercadolivre.com.br/samsung-galaxy-tab-s10-lite-109-128-gb-6-gb-ram-wi-fi-com-s-pen-cinza/p/MLB55467027",
-    "data": "2026-12-09T23:00:34.647Z"
   }
 ]
